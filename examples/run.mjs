@@ -1,4 +1,4 @@
-// Run Holehe Email OSINT - Find Registered Accounts on Apify and print each dataset row as JSON.
+// Run Holehe Email OSINT - Email Checker, Find Registered Accounts on Apify and print each dataset row as JSON.
 //   npm install apify-client
 //   APIFY_TOKEN=... node run.mjs
 import { readFileSync } from 'node:fs';

@@ -2,7 +2,7 @@
 
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-246DFF?style=for-the-badge)](https://apify.com/anshumanatrey/holehe-email-osint) [![Add to Claude](https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Holehe%20Email%20OSINT&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fholehe-email-osint) [![API examples](https://img.shields.io/badge/API-examples-24292F?style=for-the-badge)](examples)
 
-This repo is the public home of the [Holehe Email OSINT - Find Registered Accounts](https://apify.com/anshumanatrey/holehe-email-osint) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
+This repo is the public home of the [Holehe Email OSINT - Email Checker, Find Registered Accounts](https://apify.com/anshumanatrey/holehe-email-osint) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
 
 Reverse email lookup across 120+ online platforms without alerting the target. Check one email, or paste a whole list to check them in bulk. No login, no cookies, no API key.
 
@@ -26,7 +26,7 @@ Give it an email, or a whole list, and it finds which of 120+ online platforms (
 | | manual checks across each platform | This actor |
 |---|---|---|
 | Emails per run | 1 at a time, manually | Up to 100, checked concurrently |
-| Sites checked | 1 at a time | 120+ in parallel per email |
+| Sites checked | 1 at a time | 120+ per email, up to 10 emails at once |
 | Input | Exact address only | Paste any list, we clean and de-dupe it |
 | Output | Terminal log, unstructured | One clean row per account, export to CSV or CRM |
 | Alerts | Some platforms email the target | All checks chosen to be alert-free |
@@ -94,7 +94,7 @@ Each dataset record:
 
 **Q: Can I check many emails at once?** Yes. Add them to the Emails field (up to 100 per run) and they are checked concurrently. Pay-per-event scales linearly with no minimum. For very large lists, split across runs or call the API in a loop.
 
-**Q: My run found no accounts - why?** The address may simply be unused, or sites rate-limited the checks. Note you pay a small fee per email checked (not per account), so a clean check that finds nothing is still a real result. Try again or raise the timeout.
+**Q: My run found no accounts - why?** The address may simply be unused. Many sites also give no answer to an automated check: they block it (Cloudflare and similar), or they changed since holehe's check for them was written. Measured on 2026-11-19, 56 of the 123 sites answered for an unused address; the other 67 gave no answer from a home connection either, so a proxy would not bring them back. Each site that gives no answer gets one automatic retry; what stays unanswered is in the status message and in the email's summary record: `rateLimited`/`rateLimitedOn` for a site that blocked or limited the check, `errors`/`errorsOn` for a check that broke. Accounts on those sites are unknown, not absent. Note you pay a small fee per email checked (not per account), so a clean check that finds nothing is still a real result.
 
 **Q: Need a platform that holehe doesn't support?** Message the maintainer via LinkedIn (fastest channel). Custom platform additions ship within 1-2 hours.
 

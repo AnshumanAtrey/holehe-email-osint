@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.4] - 2026-11-19
+
+### Changed
+- holehe comes from its GitHub master, pinned to commit 14da70f (2024-09-10), instead of PyPI's 1.61 (2022), which
+  is 33 commits behind: 123 sites instead of 121 (Duolingo and Facebook added), seven site checks fixed, and a check
+  that breaks is reported as an error instead of a rate limit.
+- Redirects are followed. holehe's site checks were written for an httpx that followed them by default; since httpx
+  0.20 none were, so every site that answers with a redirect gave no answer. Measured from one address: 11 more sites
+  answer, no answer changes, and a random never-used address is still found nowhere.
+- A site that gave no answer is reported as what it is: `rateLimited`/`rateLimitedOn` for a site that blocked or
+  limited the check, `errors`/`errorsOn` for a check that broke. Both get the one retry. The status message no longer
+  says "run again later": measured, the retry recovers about 1 site in 78, and most of these sites block every
+  automated check, from a home connection too, so a proxy would not bring them back either.
+- Phone numbers typed instead of an address are named in the status message, with the Actor to use for them.
+
 ## [1.1.3] - 2026-11-14
 
 ### Changed

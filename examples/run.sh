@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Holehe Email OSINT - Find Registered Accounts on Apify and print the dataset rows as JSON.
+# Run Holehe Email OSINT - Email Checker, Find Registered Accounts on Apify and print the dataset rows as JSON.
 # Needs an Apify API token: https://console.apify.com/settings/integrations
 #   APIFY_TOKEN=... ./run.sh [input.json]
 set -euo pipefail
