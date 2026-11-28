@@ -1,0 +1,21 @@
+{
+  "name": "holehe-email-osint",
+  "version": "1.0.0",
+  "description": "Reverse email lookup: see which of 120+ sites (Instagram, GitHub, Discord, Spotify) an email is registered on. The owner is never alerted. OSINT.",
+  "mcpServers": {
+    "holehe-email-osint": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/holehe-email-osint",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}

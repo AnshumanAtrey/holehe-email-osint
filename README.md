@@ -1,8 +1,9 @@
-# Holehe Email OSINT - Find Registered Accounts
+# Holehe Email OSINT - Email Checker, Find Registered Accounts
 
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-246DFF?style=for-the-badge)](https://apify.com/anshumanatrey/holehe-email-osint) [![Add to Claude](https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Holehe%20Email%20OSINT&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fholehe-email-osint) [![API examples](https://img.shields.io/badge/API-examples-24292F?style=for-the-badge)](examples)
 
 This repo is the public home of the [Holehe Email OSINT - Email Checker, Find Registered Accounts](https://apify.com/anshumanatrey/holehe-email-osint) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
+In Gemini CLI: `gemini extensions install https://github.com/AnshumanAtrey/holehe-email-osint` (asks for your Apify API token).
 
 Reverse email lookup across 120+ online platforms without alerting the target. Check one email, or paste a whole list to check them in bulk. No login, no cookies, no API key.
 
