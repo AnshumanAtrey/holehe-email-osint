@@ -1,0 +1,13 @@
+{
+  "name": "holehe-email-osint",
+  "displayName": "Holehe Email OSINT - Email Checker, Find Registered Accounts",
+  "description": "Reverse email lookup: see which of 120+ sites (Instagram, GitHub, Discord, Spotify) an email is registered on. The owner is never alerted. OSINT.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/holehe-email-osint",
+  "repository": "https://github.com/AnshumanAtrey/holehe-email-osint",
+  "license": "MIT"
+}

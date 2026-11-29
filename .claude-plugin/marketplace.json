@@ -1,0 +1,14 @@
+{
+  "name": "holehe-email-osint",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "holehe-email-osint",
+      "source": "./",
+      "description": "Reverse email lookup: see which of 120+ sites (Instagram, GitHub, Discord, Spotify) an email is registered on. The owner is never alerted. OSINT."
+    }
+  ]
+}
