@@ -1,7 +1,7 @@
 {
   "name": "holehe-email-osint",
   "version": "1.0.0",
-  "description": "Reverse email lookup: see which of 120+ sites (Instagram, GitHub, Discord, Spotify) an email is registered on. The owner is never alerted. OSINT.",
+  "description": "Reverse email lookup: see which of 100+ sites (Twitter, Spotify, Adobe, Pinterest) an email is registered on. The owner is never alerted. OSINT.",
   "mcpServers": {
     "holehe-email-osint": {
       "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/holehe-email-osint",

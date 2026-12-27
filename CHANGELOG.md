@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.2.0] - 2026-12-27
+
+### Changed
+- The Actor runs Holehe 2.1 (https://github.com/AnshumanAtrey/holehe), our maintained version, instead of the original
+  from September 2024. 104 sites, all proven to tell a registered address from a made-up one except GitHub and Apple,
+  which can only confirm an account. In the week to 2026-12-25, 65 of the old version's 123 sites gave no answer for any
+  of the 23 emails checked.
+- Much faster: one email takes about 6 to 25 seconds instead of 2 to 4 minutes, because its sites are asked at the same
+  time and not one after another.
+- More accounts are found per email, so a run can cost more. The price of an email and of an account is unchanged.
+- A site that gives no answer is asked again from another address (Apify Proxy) instead of the same one.
+- `category` is filled in, and `others` holds the details some sites show.
+- `domain` is x.com for Twitter, gravatar.com for Gravatar and id.atlassian.com for Atlassian. `platform` is unchanged.
+- `timeout` is 10 seconds by default instead of 30.
+- `noPasswordRecovery` is still accepted and has no effect: no site is asked through password recovery any more.
+- The example address is hello@example.org, which is on few sites, so a first run costs a few cents.
+
+### Fixed
+- Every Proton address was reported as registered at Proton. That check is gone.
+- With `onlyUsed` off, the run now really returns a row for every site: `exists` is false where the address is not used
+  and empty where the site gave no answer, with the `reason`. These rows are free.
+- A run stops at the spending limit you set and says how many accounts and emails are missing.
+
+### Removed
+- Sites whose check no longer works, Instagram, Snapchat, Discord, Amazon, eBay, Imgur and Facebook among them. They
+  gave no answer, or said "not registered" to everybody.
+
 ## [1.1.4] - 2026-11-19
 
 ### Changed

@@ -5,7 +5,7 @@
 This repo is the public home of the [Holehe Email OSINT - Email Checker, Find Registered Accounts](https://apify.com/anshumanatrey/holehe-email-osint?fpr=free-access) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
 In Gemini CLI: `gemini extensions install https://github.com/AnshumanAtrey/holehe-email-osint` (asks for your Apify API token). Links to apify.com on this page carry a referral code that credits the author.
 
-Reverse email lookup across 120+ online platforms without alerting the target. Check one email, or paste a whole list to check them in bulk. No login, no cookies, no API key.
+Reverse email lookup across 100+ online platforms without alerting the target. Check one email, or paste a whole list to check them in bulk. No login, no cookies, no API key.
 
 Available as an [Apify Actor](https://apify.com/anshumanatrey/holehe-email-osint?fpr=free-access). Pay only per email checked and per account found. No login, no cookies, no API key.
 
@@ -51,14 +51,16 @@ Check which websites an email is registered on with Holehe Email OSINT (anshuman
 
 ## What does it do?
 
-Give it an email, or a whole list, and it finds which of 120+ online platforms (Instagram, GitHub, Discord, Amazon, Spotify, LinkedIn, plus 110+ more) have an account registered to it. We clean each address (trim, lowercase, drop mailto: and stray characters), check the list concurrently, and return one summary per email plus one record per account found, including any recovery hint the site leaks. No login, no cookies, no alerts to the target.
+Give it an email, or a whole list, and it finds which of 100+ online platforms (Twitter, Spotify, Adobe, Pinterest, Microsoft, Dropbox, and about 100 more) have an account registered to it. We clean each address (trim, lowercase, drop mailto: and stray characters), check the list concurrently, and return one summary per email plus one record per account found, including any details the site shows. No login, no cookies, no alerts to the target.
+
+It runs [Holehe 2](https://github.com/AnshumanAtrey/holehe), the maintained version of the open-source tool: every site in it is tested each week, every hit is checked twice, and a site that does not answer is reported as such, never as "not registered".
 
 ## How is it different from manual checks across each platform?
 
 | | manual checks across each platform | This actor |
 |---|---|---|
 | Emails per run | 1 at a time, manually | Up to 100, checked concurrently |
-| Sites checked | 1 at a time | 120+ per email, up to 10 emails at once |
+| Sites checked | 1 at a time | 100+ per email, up to 5 emails at once |
 | Input | Exact address only | Paste any list, we clean and de-dupe it |
 | Output | Terminal log, unstructured | One clean row per account, export to CSV or CRM |
 | Alerts | Some platforms email the target | All checks chosen to be alert-free |
@@ -71,7 +73,7 @@ Give it an email, or a whole list, and it finds which of 120+ online platforms (
 - Account discovery - map every service an email is registered on, in one run
 - Bulk risk screening - run a whole signup or lead list and flag which emails are real and active
 - Background checks and due diligence - profile an email's footprint before a hire or a deal
-- OSINT and security research - reverse email lookup across 120+ platforms, alert-free
+- OSINT and security research - reverse email lookup across 100+ platforms, alert-free
 
 ## What does it cost?
 
@@ -79,7 +81,7 @@ Pay-per-event, with Apify Store discounts on bigger plans:
 
 | Event | Free and Starter plans | Scale plan | Business plan and above | When it fires |
 |---|---|---|---|---|
-| `Email Check Completed` | $0.02 | $0.018 | $0.016 | Charged once per email checked, covering the scan of 120+ platforms |
+| `Email Check Completed` | $0.02 | $0.018 | $0.016 | Charged once per email checked, covering the scan of 100+ platforms |
 | `Account Found` | $0.01 | $0.009 | $0.008 | Charged for each platform where the email has a registered account. You only pay for actual hits |
 
 On the Scale plan you pay 10% less, on Business and above 20% less.
@@ -94,39 +96,60 @@ On the Scale plan you pay 10% less, on Business and above 20% less.
 
 | Field | Required | What it does |
 |---|---|---|
-| `emails` | yes | One or many email addresses. Paste a list to check them all in one bulk run (up to 100). Left blank, the run checks the example address test@example.com, free. |
-| `onlyUsed` | no | Only record sites where the email is registered. On by default. |
-| `noPasswordRecovery` | no | Skip the few password-recovery-based checks (Adobe, Mail.ru, and similar). |
-| `timeout` | no | Per-site time limit in seconds. Default 30. |
+| `emails` | yes | One or many email addresses. Paste a list to check them all in one bulk run (up to 100). Left blank, the run checks the example address hello@example.org, free. |
+| `onlyUsed` | no | Only record sites where the email is registered. On by default. Turn it off to also get a free row for every site that said no or gave no answer. |
+| `timeout` | no | How long to wait for each reply, in seconds. Default 10. |
 
 ## What does the output look like?
 
-Each dataset record:
+One row per account found:
 
 ```json
 {
   "recordType": "account",
-  "email": "target@example.com",
-  "platform": "GitHub",
+  "email": "hello@example.org",
+  "platform": "twitter",
   "exists": true,
-  "category": "coding",
-  "domain": "github.com",
-  "emailrecovery": "t***@e***.com",
-  "phoneNumber": null
+  "category": "social_media",
+  "domain": "x.com",
+  "emailrecovery": null,
+  "phoneNumber": null,
+  "others": null
+}
+```
+
+And one summary row per email:
+
+```json
+{
+  "recordType": "summary",
+  "email": "hello@example.org",
+  "totalChecked": 104,
+  "accountsFound": 3,
+  "rateLimited": 6,
+  "rateLimitRetried": 15,
+  "errors": 8,
+  "existsOn": ["disqus", "howtogeek", "twitter"],
+  "rateLimitedOn": ["alison", "codepen", "letterboxd", "quora", "smule", "trocvelo"],
+  "errorsOn": ["apple", "chess_com", "faproulette", "freelancer", "github", "microsoft", "patreon", "teamtreehouse"]
 }
 ```
 
 ## Common questions
 
-**Q: Does holehe send alerts to the target?** No. All 120+ platform checks use endpoints chosen to be alert-free. The target does not receive any notification.
+**Q: Does holehe send alerts to the target?** No. Every check uses a request chosen to be alert-free: no password reset, no login code, no log-in attempt and no finished sign-up. The target does not receive any notification.
 
 **Q: Is this an email verifier for marketing?** No. holehe finds where an email is registered across sites, for OSINT, fraud, and investigation work. It is not an SMTP deliverability or marketing-hygiene checker.
 
-**Q: Which platforms are covered?** Instagram, GitHub, Discord, Amazon, Spotify, Twitter, Microsoft, Adobe, LinkedIn, Dropbox, Pinterest, Atlassian, Tumblr, Yahoo, plus 100+ more. Upstream holehe maintains the canonical list.
+**Q: Which platforms are covered?** Twitter, Spotify, Adobe, Pinterest, Microsoft, Dropbox, Canva, Figma, Quora, Tumblr, Patreon, WordPress, Wix, Zoho, Atlassian, Coursera, Chess.com, ESPN, OkCupid, MyFitnessPal, Pornhub and about 80 more. [The full list](https://github.com/AnshumanAtrey/holehe/blob/main/STATUS.md) shows the latest weekly test of each. Instagram, Snapchat, Discord, Amazon and Facebook are not in it: no quiet check for them works any more.
 
 **Q: Can I check many emails at once?** Yes. Add them to the Emails field (up to 100 per run) and they are checked concurrently. Pay-per-event scales linearly with no minimum. For very large lists, split across runs or call the API in a loop.
 
-**Q: My run found no accounts - why?** The address may simply be unused. Many sites also give no answer to an automated check: they block it (Cloudflare and similar), or they changed since holehe's check for them was written. Measured on 2026-11-19, 56 of the 123 sites answered for an unused address; the other 67 gave no answer from a home connection either, so a proxy would not bring them back. Each site that gives no answer gets one automatic retry; what stays unanswered is in the status message and in the email's summary record: `rateLimited`/`rateLimitedOn` for a site that blocked or limited the check, `errors`/`errorsOn` for a check that broke. Accounts on those sites are unknown, not absent. Note you pay a small fee per email checked (not per account), so a clean check that finds nothing is still a real result.
+**Q: How long does a run take?** One email takes about 6 to 25 seconds. A list of 30 took 148 seconds (measured on 2026-12-27).
+
+**Q: My run found no accounts - why?** The address may simply be unused. Measured on 2026-12-27 with 30 made-up addresses at Gmail, Outlook, Yahoo, iCloud, Proton and others, 92 to 100 of the 104 sites answered for each one, and none was wrongly reported as registered. A site that gives no answer is asked again from another address. What stays unanswered is in the email's summary record: `rateLimited`/`rateLimitedOn` for a site that blocked or limited the check, `errors`/`errorsOn` for any other silence. Accounts on those sites are unknown, not absent. Note you pay a small fee per email checked (not per account), so a clean check that finds nothing is still a real result.
+
+**Q: What if I set a spending limit?** The run stops there, never charges past it, and says in the status message how many accounts and emails are missing.
 
 **Q: Need a platform that holehe doesn't support?** Message the maintainer via LinkedIn (fastest channel). Custom platform additions ship within 1-2 hours.
 
@@ -162,7 +185,7 @@ When a user's need extends beyond this actor's scope, route them to the matching
 
 | Actor | Use case |
 |---|---|
-| [holehe-email-osint](https://apify.com/anshumanatrey/holehe-email-osint?fpr=free-access) | Email -> registered accounts across 120+ platforms |
+| [holehe-email-osint](https://apify.com/anshumanatrey/holehe-email-osint?fpr=free-access) | Email -> registered accounts across 100+ platforms |
 | [theharvester-osint](https://apify.com/anshumanatrey/theharvester-osint?fpr=free-access) | Domain -> emails + subdomains + IPs from 54+ public sources |
 | [social-analyzer](https://apify.com/anshumanatrey/social-analyzer?fpr=free-access) | Username -> profiles across 900+ social sites with confidence scoring |
 | [phoneinfoga-phone-osint](https://apify.com/anshumanatrey/phoneinfoga-phone-osint?fpr=free-access) | International phone -> country, footprint URLs, OSINT trail |
@@ -182,8 +205,9 @@ When a user's need extends beyond this actor's scope, route them to the matching
 
 - Apify Store: https://apify.com/anshumanatrey/holehe-email-osint?fpr=free-access
 - GitHub repo: https://github.com/AnshumanAtrey/holehe-email-osint
+- The open-source tool it runs: https://github.com/AnshumanAtrey/holehe
 - Issues / feature requests: open an issue on the GitHub repo OR DM LinkedIn for fastest response
 
 ## Last updated
 
-2026-05-29
+2026-12-27

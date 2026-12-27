@@ -5,7 +5,7 @@ description: "Use when the user wants to check which websites an email is regist
 
 # Holehe Email OSINT - Email Checker, Find Registered Accounts
 
-Reverse email lookup: see which of 120+ sites (Instagram, GitHub, Discord, Spotify) an email is registered on. The owner is never alerted. OSINT.
+Reverse email lookup: see which of 100+ sites (Twitter, Spotify, Adobe, Pinterest) an email is registered on. The owner is never alerted. OSINT.
 
 Follow this plan. It is the README prompt, in the user's words:
 
